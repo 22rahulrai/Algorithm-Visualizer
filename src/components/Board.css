@@ -1,0 +1,76 @@
+/* A classroom greenboard. Chalk colour is the state of a value, and the tray is the legend. */
+.board { background: var(--board); color: var(--chalk); border-radius: 6px 6px 0 0; padding: 18px 16px 12px; }
+.board-view { min-height: 270px; display: flex; align-items: center; justify-content: safe center; }
+.is-compact .board-view { min-height: 0; }
+.tray { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 7px 16px; background: var(--wood); border-radius: 0 0 6px 6px; font-size: 0.9rem; }
+.tray li { display: flex; align-items: center; gap: 8px; }
+.chalk { width: 26px; height: 9px; border-radius: 3px; border: 1px solid rgb(0 0 0 / 0.35); background: var(--mark); }
+
+.is-look { --mark: var(--yellow); }
+.is-move { --mark: var(--pink); }
+.is-key { --mark: var(--blue); }
+.is-done { --mark: var(--mint); }
+.is-path { --mark: var(--chalk); }
+.is-out { --mark: #5f8577; }
+
+.array { position: relative; flex-shrink: 0; margin-inline: auto; min-width: calc(var(--n) * 27px); width: min(100%, calc(var(--n) * 76px)); }
+.bar { position: absolute; top: 0; left: 0; width: calc(100% / var(--n)); padding: 0 min(5px, 6%); display: flex; flex-direction: column; justify-content: flex-end; text-align: center; transition: transform 0.35s ease, opacity 0.2s; }
+.bar-value { font-weight: 700; font-size: clamp(0.72rem, 2.2cqw, 1.1rem); line-height: 1.6; }
+.board-view { container-type: inline-size; overflow-x: auto; }
+.bar-fill { border: 2px solid var(--mark, var(--chalk)); border-bottom-width: 0; background: var(--mark, rgb(255 255 255 / 0.12)); border-radius: 3px 3px 0 0; }
+.bar.is-out { opacity: 0.4; }
+.slots { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border-top: 2px solid var(--chalk); }
+.slot { display: grid; justify-items: center; align-content: start; font-size: 0.86rem; line-height: 1.25; }
+.slot-index { color: #bcd0c6; padding-top: 2px; }
+.pointer { font-family: var(--mono); font-size: 0.86rem; color: var(--yellow); }
+.slot .pointer { line-height: 1.05; font-size: clamp(0.66rem, 2.1cqw, 0.86rem); }
+.lower-label { position: absolute; left: 0; right: 0; border-top: 2px dashed #7ea393; padding-top: 4px; font-size: 0.9rem; color: #d5e3db; text-align: center; }
+
+.box { display: grid; place-items: center; min-width: 76px; height: 30px; border: 2px solid var(--mark, var(--chalk)); background: var(--mark, transparent); border-radius: 3px; font-weight: 700; }
+.box[class*="is-"], .node[class*="is-"] text:not(.svg-pointer, .node-sub) { color: var(--ink); fill: var(--ink); }
+.stack { display: flex; flex-direction: column-reverse; align-self: flex-end; gap: 3px; width: 200px; padding: 0 0 6px 56px; min-height: 40px; border-bottom: 2px solid var(--chalk); }
+.stack-row { display: flex; align-items: center; gap: 12px; }
+.queue { display: flex; gap: 6px; max-width: 100%; }
+.queue-cell { display: grid; align-content: start; justify-items: center; gap: 2px; min-width: 0; }
+.queue .box { min-width: min(76px, 10cqw); height: 48px; }
+.empty { color: #d5e3db; }
+.stack .empty { margin-left: -20px; white-space: nowrap; }
+
+.drawing { width: 100%; overflow-x: auto; text-align: center; }
+.drawing svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+.drawing text { fill: var(--chalk); text-anchor: middle; font-size: 17px; font-weight: 700; }
+.drawing .null { text-anchor: start; font-weight: 400; font-size: 14px; }
+.drawing .svg-pointer { fill: var(--yellow); font-family: var(--mono); font-size: 14px; font-weight: 400; }
+.node rect, .node circle { fill: var(--mark, var(--board)); stroke: var(--mark, var(--chalk)); stroke-width: 2; }
+.board-list .node, .board-diagram .node { transition: transform 0.35s ease; }
+.edge { fill: none; stroke: #8fb3a4; stroke-width: 2; }
+.edge.is-used { stroke: var(--mint); stroke-width: 4; }
+.edge.is-active { stroke: var(--yellow); stroke-width: 4; }
+.arrow { fill: none; stroke: var(--chalk); stroke-width: 2; }
+.tip { fill: var(--chalk); }
+
+.diagram { width: 100%; display: grid; gap: 12px; }
+.diagram .edge[class*="is-"] { stroke: var(--mark); stroke-width: 4; }
+.diagram .edge.is-out { stroke-width: 2; }
+.edge.dashed { stroke-dasharray: 6 5; stroke: var(--blue); }
+.drawing .node-text { font-size: 16px; }
+.drawing .node-sub { font-size: 13px; font-weight: 400; fill: var(--yellow); }
+.drawing .node-sub, .drawing .edge-text { paint-order: stroke; stroke: var(--board); stroke-width: 5px; stroke-linejoin: round; }
+.drawing .edge-text { font-size: 14px; }
+.tables { display: grid; gap: 12px; }
+.tables.side-by-side { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.cells { margin: 0 auto; border-collapse: separate; border-spacing: 3px; }
+.cells caption { white-space: nowrap; font-size: 0.9rem; color: #d5e3db; padding-bottom: 2px; }
+.cells th { font-weight: 400; font-size: 0.84rem; color: #bcd0c6; padding: 0 6px; text-align: center; }
+.cells tbody th { text-align: right; white-space: nowrap; }
+.cells .cell { min-width: 34px; height: 28px; padding: 0 6px; text-align: center; border: 1px solid var(--mark, #8fb3a4); border-radius: 3px; background: var(--mark, transparent); font-weight: 700; }
+.cells .cell[class*="is-"] { color: var(--ink); }
+.cells.wide .cell { text-align: left; min-width: 76px; }
+
+.aux { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 34px; padding-top: 6px; }
+.aux-label { min-width: 11.5em; font-size: 0.9rem; color: #d5e3db; }
+.aux-item { min-width: 28px; padding: 0 7px; text-align: center; border: 1px solid var(--chalk); border-radius: 3px; font-weight: 700; }
+.aux-none { color: #bcd0c6; font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) { .bar, .board-list .node, .board-diagram .node { transition: none; } }
