@@ -1,0 +1,45 @@
+@font-face { font-family: "Atkinson Next"; src: url("/fonts/atkinson-next-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("/fonts/atkinson-next-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Atkinson Mono"; src: url("/fonts/atkinson-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --page: #ffffff;
+  --panel: #edf2f0;
+  --line: #c5d1cc;
+  --ink: #15251f;
+  --quiet: #4f625a;
+  --board: #1c4b3e;
+  --board-dark: #143a30;
+  --chalk: #f1f6ef;
+  --yellow: #ffd84f;
+  --pink: #ff9fb8;
+  --blue: #8bcdff;
+  --mint: #92e0ad;
+  --wood: #d9b98a;
+  --error: #b3261e;
+  --mono: "Atkinson Mono", ui-monospace, Consolas, monospace;
+  font-family: "Atkinson Next", "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--page);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.015em; }
+h2 { font-size: 1rem; line-height: 1.3; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button, select, input[type="text"] { min-height: 40px; border: 1px solid #81958c; border-radius: 6px; background: var(--page); }
+button { padding: 0 14px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--panel); }
+button:disabled { cursor: default; color: #74857d; border-color: var(--line); }
+button.primary { background: var(--board); border-color: var(--board); color: #fff; font-weight: 700; }
+button.primary:hover { background: var(--board-dark); }
+button.text-button { padding: 0 6px; border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 3px; }
+input[type="text"] { padding: 0 10px; font-family: var(--mono); width: 100%; }
+input[type="range"], input[type="checkbox"] { accent-color: var(--board); }
+select { padding: 0 8px; }
+[aria-invalid="true"] { border-color: var(--error) !important; }
+:focus-visible { outline: 3px solid #2b7fc4; outline-offset: 2px; }
